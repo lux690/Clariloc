@@ -1,0 +1,249 @@
+/* 暖色纸面，红章只用来标重点。手机上按钮改成竖排。 */
+
+:root {
+  --bg: #efe7d8;
+  --ink: #221c16;
+  --muted: #5c534a;
+  --card: #fffaf3;
+  --line: #e2d5c3;
+  --red: #8d2f2b;
+  --red-ink: #fff8f4;
+  --green: #1f4d3a;
+  --brown: #8a5a2a;
+  --warn-bg: #fff1dc;
+  --warn-ink: #7a4510;
+  --error-bg: #fde8e4;
+  --error-ink: #7d261f;
+  --shadow: 0 10px 30px rgba(70, 42, 24, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 320px at 0% -10%, #f8f3ea 0%, transparent 55%),
+    var(--bg);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.wrap {
+  width: min(760px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.5rem 0 3rem;
+}
+
+.mark {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.seal {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--red);
+  color: var(--red);
+  font-weight: 700;
+  border-radius: 2px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--red);
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.lede,
+.disclaimer {
+  margin: 0.8rem 0 0;
+  color: var(--muted);
+}
+
+.disclaimer {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+
+main { margin-top: 1.3rem; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 1.05rem 1.15rem 1.15rem;
+  box-shadow: var(--shadow);
+}
+
+.form-card { margin-top: 1rem; }
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+textarea {
+  width: 100%;
+  min-height: 200px;
+  resize: vertical;
+  border: 1px solid #d9cbb8;
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  font: inherit;
+  line-height: 1.75;
+  color: var(--ink);
+  background: #fff;
+}
+
+textarea:focus {
+  outline: 2px solid #e7b3a8;
+  border-color: var(--red);
+}
+
+.count,
+.hint,
+.waiting,
+.note,
+.result-intro,
+footer {
+  color: var(--muted);
+}
+
+.count {
+  margin: 0.45rem 0 0;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+}
+
+.btn {
+  appearance: none;
+  display: inline-block;
+  border: 1px solid #d9cbb8;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.62rem 1.15rem;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--red-ink);
+}
+
+.btn.primary:hover { background: #752421; }
+.btn:hover { border-color: #c9b49d; }
+.btn:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+.btn:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.hint { margin: 0.75rem 0 0; font-size: 0.9rem; }
+
+.banner,
+.warn-note {
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  margin: 0 0 1rem;
+}
+
+.banner.error {
+  background: var(--error-bg);
+  color: var(--error-ink);
+}
+
+.banner.warn,
+.warn-note {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+
+.results {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.result-intro { margin: 0; }
+
+.result h2 {
+  display: flex;
+  gap: 0.55rem;
+  align-items: baseline;
+  margin: 0 0 0.55rem;
+  font-size: 1.12rem;
+}
+
+.result p { margin: 0.45rem 0 0; }
+.result p:first-of-type { margin-top: 0; }
+
+.num {
+  color: var(--red);
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.result.plain { box-shadow: inset 3px 0 0 var(--red), var(--shadow); }
+.result.materials { box-shadow: inset 3px 0 0 var(--green), var(--shadow); }
+.result.deadlines { box-shadow: inset 3px 0 0 var(--brown), var(--shadow); }
+
+ul { margin: 0; padding-left: 1.2rem; }
+li + li { margin-top: 0.35rem; }
+
+.waiting { margin: 0.9rem 0 0; }
+
+footer {
+  margin-top: 1.8rem;
+  font-size: 0.88rem;
+}
+
+footer p { margin: 0.2rem 0; }
+
+@media (max-width: 640px) {
+  .wrap {
+    width: min(100% - 1.25rem, 760px);
+    padding-top: 1.2rem;
+  }
+
+  h1 { font-size: 1.55rem; }
+
+  .actions { flex-direction: column; }
+  .btn { width: 100%; }
+
+  textarea { min-height: 180px; }
+
+  .card { padding: 0.95rem; }
+}

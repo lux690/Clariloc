@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3ecdf">
+  <meta name="description" content="把学校通知和公文改写成大白话。可以上传照片识别，也可以按你知道的信息把说明写具体，并手动生成流程图。">
+  <title>新的服务窗口</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='window.css') }}">
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="mark">
+        <div class="seal" aria-hidden="true">白</div>
+        <div>
+          <p class="eyebrow">原来的页面不动，这是单独的一个窗口</p>
+          <h1>新的服务窗口</h1>
+        </div>
+      </div>
+      <p class="lede">把学校通知、奖助学金办法、医保说明、报名表格，说成能直接照着看的话。</p>
+      <ul class="capabilities">
+        <li>粘贴原文，或上传照片识别</li>
+        <li>写下你的情况，逆向把说明写具体</li>
+        <li>需要时再手动生成流程图</li>
+      </ul>
+      <p class="disclaimer">本工具仅帮助理解原文，请以官方文件为准。它不提供法律意见，也不代替学校或部门的解释。</p>
+    </header>
+
+    <main>
+      {% if error %}
+        <p class="banner error" role="alert">{{ error }}</p>
+      {% elif notice %}
+        <p class="banner ok" role="status">{{ notice }}</p>
+      {% elif not has_api_key %}
+        <p class="banner warn" role="status">{{ missing_key_hint }}</p>
+      {% endif %}
+
+      {% if result %}
+        <section class="results" id="result" aria-live="polite">
+          <p class="result-intro">下面三段只根据原文或照片里读到的文字整理，没有另查政策。</p>
+          {% if result.date_warnings %}
+            <p class="warn-note" role="status">
+              这些具体日期没有出现在原文里，已经换成「原文没有这个日期」，请不要当成截止日期：
+              {{ result.date_warnings | join("、") }}
+            </p>
+          {% endif %}
+
+          {% if result.transcript %}
+            <article class="card transcript">
+              <h2>照片里读到的文字</h2>
+              {% for para in result.transcript_paragraphs %}
+                <p>{{ para }}</p>
+              {% endfor %}
+              <p class="note">这是从照片抄下来的。日期和金额以你核对后的文字为准。</p>
+            </article>
+          {% endif %}
+
+          <article class="card result plain">
+            <h2><span class="num">01</span>大白话说明</h2>
+            {% for para in result.plain_paragraphs %}
+              <p>{{ para }}</p>
+            {% endfor %}
+          </article>
+
+          <article class="card result materials">
+            <h2><span class="num">02</span>需要准备的材料</h2>
+            {% if result.materials %}
+              <ul>
+                {% for item in result.materials %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+            {% if result.materials_note %}
+              <p class="note">{{ result.materials_note }}</p>
+            {% endif %}
+          </article>
+
+          <article class="card result deadlines">
+            <h2><span class="num">03</span>截止日期与时间点</h2>
+            {% if result.deadlines %}
+              <ul>
+                {% for item in result.deadlines %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+            {% if result.deadline_note %}
+              <p class="note">{{ result.deadline_note }}</p>
+            {% endif %}
+          </article>
+        </section>
+      {% endif %}
+
+      {% if enrichment %}
+        <section class="results" id="enrichment" aria-live="polite">
+          <p class="result-intro">下面是按你写下的信息整理的。有原文时以原文为准；没有原文时，这不是官方文件。</p>
+          {% if enrichment.date_warnings %}
+            <p class="warn-note" role="status">
+              这些具体日期没有出现在你提供的文字里，已经换成「原文没有这个日期」：
+              {{ enrichment.date_warnings | join("、") }}
+            </p>
+          {% endif %}
+          <article class="card result enrich">
+            <h2><span class="num">补</span>按你的信息写具体</h2>
+            {% for para in enrichment.paragraphs %}
+              <p>{{ para }}</p>
+            {% endfor %}
+            {% if enrichment.applies %}
+              <h3>和你对得上的地方</h3>
+              <ul>
+                {% for item in enrichment.applies %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+            {% if enrichment.unknowns %}
+              <h3>还要向学校确认</h3>
+              <ul>
+                {% for item in enrichment.unknowns %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+            {% if enrichment.suggestions %}
+              <h3>可以接着做的事</h3>
+              <p class="note">下面是整理出来的建议，不是原文里的规定。</p>
+              <ul>
+                {% for item in enrichment.suggestions %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </article>
+        </section>
+      {% endif %}
+
+      {% if flowchart %}
+        <section class="card flow-board" id="flowchart" aria-live="polite">
+          <h2>{{ flowchart.title }}</h2>
+          <p class="note">这张图只在你点「生成流程图」时制作，不会每次自动出现。</p>
+          {% if flowchart.date_warnings %}
+            <p class="warn-note" role="status">
+              图上有的日期原文里没有，已经换成「原文没有这个日期」：
+              {{ flowchart.date_warnings | join("、") }}
+            </p>
+          {% endif %}
+          <ol class="flow">
+            {% for step in flowchart.steps %}
+              <li class="flow-step{% if step.branches %} decision{% endif %}">
+                <span class="flow-index">{{ loop.index }}</span>
+                <div class="flow-body">
+                  <p class="flow-text">{{ step.text }}</p>
+                  {% if step.detail %}
+                    <p class="flow-detail">{{ step.detail }}</p>
+                  {% endif %}
+                  {% if step.branches %}
+                    <div class="branches">
+                      {% for branch in step.branches %}
+                        <div class="branch">
+                          <span>{{ branch.label }}</span>
+                          <p>{{ branch.text }}</p>
+                        </div>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                </div>
+              </li>
+            {% endfor %}
+          </ol>
+        </section>
+      {% endif %}
+
+      <form id="explain-form" class="card form-card" method="post" action="/#result" enctype="multipart/form-data" autocomplete="off">
+        <section class="field">
+          <label for="document">官方文件原文</label>
+          <textarea id="document" name="document" maxlength="{{ max_chars }}" rows="10" spellcheck="false" placeholder="在这里粘贴学校通知、奖学金或助学金办法、医保说明、报名通知……">{{ document }}</textarea>
+          <p class="count" id="count-line"><span id="count">{{ document|length }}</span> / {{ max_chars }} 字</p>
+        </section>
+
+        <section class="field">
+          <label for="photos">上传照片来识别</label>
+          <div class="drop" id="drop">
+            <label class="file-btn" for="photos">选择照片</label>
+            <input id="photos" class="file-input" name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif" multiple>
+            <p id="photo-empty" class="photo-empty">还没有选择照片。</p>
+            <ul id="photo-list" class="photo-list"></ul>
+            <p>一次最多 4 张，每张不超过 6MB。支持 JPG、PNG、WEBP、GIF。PDF 请先截图或导出成图片。</p>
+          </div>
+        </section>
+
+        <section class="field">
+          <label for="hints">我已经知道的信息</label>
+          <textarea id="hints" name="hints" maxlength="{{ max_chars }}" rows="4" spellcheck="false" placeholder="例如：我是大一，想问这次奖学金要不要申请；身份证复印件已经有了，成绩单还没有。">{{ hints }}</textarea>
+          <p class="count"><span id="hint-count">{{ hints|length }}</span> / {{ max_chars }} 字。点「逆向丰富」时才会用到这里。</p>
+        </section>
+
+        <div class="actions">
+          <button class="btn primary" type="submit" name="action" value="explain">用大白话说明</button>
+          <button class="btn" type="submit" name="action" value="sample">试用示例</button>
+          <a class="btn ghost" href="/">清空</a>
+        </div>
+        <div class="actions optional">
+          <button class="btn" type="submit" name="action" value="recognize">识别照片</button>
+          <button class="btn" type="submit" name="action" value="enrich">逆向丰富</button>
+          <button class="btn" type="submit" name="action" value="flowchart">生成流程图</button>
+        </div>
+        <p class="hint" id="sample-hint">试用示例是一份虚构的奖学金通知，不是学校的真实文件。点它只会填入文字，不会马上调用模型。识别照片、逆向丰富、生成流程图都要另外点一次，不会自动执行。</p>
+      </form>
+
+      {% if not result and not enrichment and not flowchart %}
+        <p class="waiting">说明会显示在按钮上方。可以先点「试用示例」，再点「用大白话说明」。</p>
+      {% endif %}
+    </main>
+
+    <footer>
+      <p>本工具仅帮助理解原文，请以官方文件为准。</p>
+      <p>密钥只留在运行这个程序的电脑上，不会发到浏览器里。用大白话说明、识别照片、逆向丰富、生成流程图，每点一次各调用一次模型。</p>
+    </footer>
+  </div>
+  <script src="{{ url_for('static', filename='window.js') }}"></script>
+</body>
+</html>

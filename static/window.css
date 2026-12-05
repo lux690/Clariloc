@@ -1,0 +1,474 @@
+/* 暖色纸面。红章标重点，绿和褐分开材料和时间。手机上按钮改成竖排。 */
+
+:root {
+  --bg: #f3ecdf;
+  --ink: #241c16;
+  --muted: #655b51;
+  --card: #fffaf3;
+  --line: #e4d6c4;
+  --red: #8d2f2b;
+  --red-ink: #fff8f4;
+  --green: #1f4d3a;
+  --brown: #8a5a2a;
+  --teal: #24524a;
+  --warn-bg: #fff1dc;
+  --warn-ink: #7a4510;
+  --error-bg: #fde8e4;
+  --error-ink: #7d261f;
+  --ok-bg: #e7f3ec;
+  --ok-ink: #1d4a34;
+  --shadow: 0 16px 40px rgba(70, 42, 24, 0.07);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(1100px 420px at 8% -12%, #fff9f1 0%, transparent 58%),
+    linear-gradient(180deg, rgba(141, 47, 43, 0.05), transparent 180px),
+    var(--bg);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", "Noto Serif SC", "Source Han Serif SC", "PingFang SC", "Microsoft YaHei", serif;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.wrap {
+  width: min(860px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.75rem 0 3.5rem;
+}
+
+.masthead {
+  padding-bottom: 0.2rem;
+}
+
+.mark {
+  display: flex;
+  gap: 0.95rem;
+  align-items: center;
+}
+
+.seal {
+  flex: none;
+  width: 3.35rem;
+  height: 3.35rem;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--red);
+  color: var(--red);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-radius: 4px;
+  background: rgba(255, 250, 243, 0.8);
+  box-shadow: inset 0 0 0 4px rgba(141, 47, 43, 0.08);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--red);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+}
+
+h1 {
+  margin: 0.1rem 0 0;
+  font-size: 2.15rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.lede,
+.disclaimer {
+  margin: 0.85rem 0 0;
+  color: var(--muted);
+}
+
+.capabilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.capabilities li {
+  margin: 0;
+  padding: 0.28rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 250, 243, 0.72);
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 0.86rem;
+}
+
+.disclaimer {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+
+main { margin-top: 1.35rem; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 1.15rem 1.25rem 1.2rem;
+  box-shadow: var(--shadow);
+}
+
+.form-card { margin-top: 1rem; }
+
+.field + .field { margin-top: 1.05rem; }
+
+label {
+  display: block;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+textarea,
+input[type="file"] {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+textarea {
+  width: 100%;
+  min-height: 190px;
+  resize: vertical;
+  border: 1px solid #d9cbb8;
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--ink);
+  background: #fff;
+}
+
+#hints { min-height: 110px; }
+
+textarea:focus,
+.drop:focus-within {
+  outline: 2px solid #e7b3a8;
+  border-color: var(--red);
+}
+
+.count,
+.hint,
+.waiting,
+.note,
+.result-intro,
+footer,
+.flow-detail {
+  color: var(--muted);
+}
+
+.count {
+  margin: 0.4rem 0 0;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.drop {
+  border: 1.5px dashed #d2bba4;
+  border-radius: 16px;
+  padding: 0.9rem 1rem 0.75rem;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 250, 243, 0.3));
+}
+
+.drop.dragging {
+  border-color: var(--red);
+  background: #fff7f4;
+}
+
+.file-btn {
+  display: inline-block;
+  margin: 0;
+  border: 1px solid #d9cbb8;
+  border-radius: 999px;
+  background: #fff;
+  padding: 0.45rem 0.95rem;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.file-btn:hover { border-color: #c9b49d; }
+
+.file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.drop p,
+.photo-empty {
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 0.9rem;
+}
+
+.photo-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-list:empty { display: none; }
+
+.photo-list li {
+  margin: 0;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 0.84rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.actions.optional {
+  margin-top: 0.55rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--line);
+}
+
+.btn {
+  appearance: none;
+  display: inline-block;
+  border: 1px solid #d9cbb8;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.62rem 1.15rem;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 0.98rem;
+  font-weight: 650;
+  line-height: 1.4;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--red-ink);
+}
+
+.btn.primary:hover { background: #752421; }
+.btn:hover { border-color: #c9b49d; }
+.btn:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+.btn:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.hint { margin: 0.8rem 0 0; font-size: 0.92rem; }
+
+.banner,
+.warn-note {
+  border-radius: 14px;
+  padding: 0.8rem 0.95rem;
+  margin: 0 0 1rem;
+}
+
+.banner.error {
+  background: var(--error-bg);
+  color: var(--error-ink);
+}
+
+.banner.warn,
+.warn-note {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+
+.banner.ok {
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+}
+
+.results,
+.flow-board {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.flow-board { margin-top: 0.85rem; }
+
+.result-intro { margin: 0; }
+
+.result h2,
+.transcript h2,
+.flow-board > h2,
+.result h3 {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.result h2,
+.transcript h2,
+.flow-board > h2 {
+  display: flex;
+  gap: 0.55rem;
+  align-items: baseline;
+  margin: 0 0 0.55rem;
+  font-size: 1.14rem;
+}
+
+.result h3 {
+  margin: 0.9rem 0 0.35rem;
+  font-size: 0.98rem;
+}
+
+.result p,
+.transcript p { margin: 0.45rem 0 0; }
+.result p:first-of-type,
+.transcript p:first-of-type { margin-top: 0; }
+
+.num {
+  color: var(--red);
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.result.plain { box-shadow: inset 4px 0 0 var(--red), var(--shadow); }
+.result.materials { box-shadow: inset 4px 0 0 var(--green), var(--shadow); }
+.result.deadlines { box-shadow: inset 4px 0 0 var(--brown), var(--shadow); }
+.result.enrich { box-shadow: inset 4px 0 0 var(--teal), var(--shadow); }
+.transcript { box-shadow: inset 4px 0 0 #8d734d, var(--shadow); }
+
+ul { margin: 0; padding-left: 1.2rem; }
+li + li { margin-top: 0.35rem; }
+
+.flow {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+}
+
+.flow-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.2rem 1fr;
+  gap: 0.75rem;
+  padding-bottom: 1.15rem;
+}
+
+.flow-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 1.05rem;
+  top: 2.2rem;
+  bottom: 0.15rem;
+  width: 2px;
+  background: linear-gradient(var(--red), rgba(141, 47, 43, 0.25));
+}
+
+.flow-index {
+  width: 2.15rem;
+  height: 2.15rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--red-ink);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.flow-body {
+  padding: 0.72rem 0.9rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.flow-text {
+  margin: 0;
+  font-weight: 650;
+}
+
+.flow-detail { margin: 0.25rem 0 0; font-size: 0.95rem; }
+
+.branches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.7rem;
+}
+
+.branch {
+  padding: 0.55rem 0.7rem;
+  border-radius: 12px;
+  background: #f8f1e6;
+}
+
+.branch span {
+  display: inline-block;
+  margin-bottom: 0.15rem;
+  color: var(--red);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.branch p { margin: 0; }
+
+.waiting { margin: 0.95rem 0 0; }
+
+footer {
+  margin-top: 1.9rem;
+  font-size: 0.88rem;
+}
+
+footer p { margin: 0.25rem 0; }
+
+@media (max-width: 640px) {
+  .wrap {
+    width: min(100% - 1.25rem, 860px);
+    padding-top: 1.15rem;
+  }
+
+  h1 { font-size: 1.7rem; }
+
+  .actions { flex-direction: column; }
+  .btn { width: 100%; }
+
+  textarea { min-height: 170px; }
+
+  .card { padding: 0.95rem; }
+
+  .capabilities { flex-direction: column; }
+}
